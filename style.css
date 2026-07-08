@@ -1,0 +1,245 @@
+/* 1. إعدادات السكرول والصفحات الكاملة (Full Page Snap) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory; 
+}
+
+body {
+    background-color: #0c0c0e;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+/* شبكة الخطوط الهندسية الثابتة في الخلفية */
+.architect-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.grid-v-line {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+}
+
+.line-1 { left: 15%; }
+.line-2 { left: 50%; }
+.line-3 { right: 15%; }
+
+/* الهيدر الفخم الثابت */
+.vertex-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.brand-slug {
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 8px;
+}
+
+/* 2. تصميم السكشن بحيث يمنع التمدد الجانبي لراحة العين */
+.car-page-section {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden; /* يقطع أي زيادات من السيارة لتظل في نطاق الشاشة الفاخر */
+    scroll-snap-align: start;
+}
+
+/* النصوص المفرغة الخلفية */
+.mega-stroke-text {
+    position: absolute;
+    font-size: 18vw;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 12px;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.03);
+    color: transparent;
+    z-index: 1;
+    user-select: none;
+    white-space: nowrap;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 3. سر الضخامة وملء الشاشة بالكامل (Screen-Filling Container) */
+.car-display-container {
+    position: absolute;
+    width: 115vw; /* جعل الحاوية أعرض من الشاشة لفرش وتكبير الإطارات والمقدمة */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+.car-display-container img {
+    width: 100%; /* تأخذ الحاوية العملاقة بالكامل */
+    height: auto;
+    max-height: 85vh; /* تضمن عدم الخروج العمودي عن السطح */
+    object-fit: contain;
+    filter: drop-shadow(0 50px 80px rgba(0, 0, 0, 0.95));
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* تفاعل ناعم وفخم جداً عند مرور الماوس فوق الصفحة */
+.car-page-section:hover .car-display-container img {
+    transform: scale(1.04);
+}
+
+/* 4. كتل تفاصيل البيانات العائمة بطريقة سينمائية */
+.info-panel-left {
+    position: absolute;
+    left: 6%;
+    bottom: 8%;
+    max-width: 320px;
+    z-index: 5;
+    text-align: left;
+    background: rgba(12, 12, 14, 0.35);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.info-panel-left h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.info-panel-left p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.6;
+}
+
+/* لوحة الأرقام السفلية اليمنى */
+.specs-panel-right {
+    position: absolute;
+    right: 6%;
+    bottom: 8%;
+    display: flex;
+    gap: 60px;
+    z-index: 5;
+    background: rgba(12, 12, 14, 0.35);
+    backdrop-filter: blur(8px);
+    padding: 20px 40px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.spec-block {
+    text-align: left;
+}
+
+.spec-num {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+    background: linear-gradient(to bottom, #ffffff, #a1a1a1);
+    -webkit-background-clip: text;
+    background-clip: text; 
+    -webkit-text-fill-color: transparent;
+}
+
+.spec-txt {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 8px;
+}
+
+/* نقاط التنقل الجانبية اللطيفة */
+.page-indicator {
+    position: fixed;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+.indicator-dot {
+    width: 6px;
+    height: 6px;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.indicator-dot:hover {
+    background-color: #ffffff;
+    transform: scale(1.6);
+}
+
+/* 5. ضبط أوتوماتيكي للهواتف الذكية */
+@media (max-width: 1024px) {
+    html { scroll-snap-type: none; }
+    
+    .car-page-section {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: 120px 6% 60px 6%;
+    }
+    
+    .mega-stroke-text { 
+        font-size: 24vw; 
+        top: 32%; 
+    }
+    
+    .car-display-container { 
+        position: relative; 
+        width: 120vw; 
+        height: auto; 
+        margin-bottom: 30px;
+    }
+    
+    .info-panel-left { 
+        position: static; 
+        max-width: 100%; 
+        margin-bottom: 30px; 
+    }
+    
+    .specs-panel-right { 
+        position: static; 
+        width: 100%; 
+        justify-content: space-between; 
+        padding: 20px 15px; 
+    }
+    
+    .page-indicator { 
+        display: none; 
+    }
+}
